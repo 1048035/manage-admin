@@ -137,7 +137,7 @@
 
 <script>
 import { listWsTask, getShopItem, delWs, addShopItem, updateShopItem } from "@/api/fhorder/paymentinfo";
-import { listShopType } from "@/api/fhshop/shopType";
+// import { listShopType } from "@/api/fhshop/shopType";
 
 export default {
   name: "ShopItem",

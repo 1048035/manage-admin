@@ -53,8 +53,11 @@
     <el-table v-loading="loading" :data="bannerList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="id" align="center" prop="id" v-if="true"/>
-      <el-table-column label="产品名称" align="center" prop="name"/>
-      <el-table-column label="单价金额" align="center" prop="price"/>
+      <el-table-column label="名称" align="center" prop="name"/>
+      <el-table-column label="简称" align="center" prop="shortName"/>
+      <el-table-column label="编码" align="center" prop="code"/>
+      <el-table-column label="tg单价金额" align="center" prop="tgPrice"/>
+      <el-table-column label="ws单价金额" align="center" prop="wsPrice"/>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
           <el-button
@@ -86,12 +89,20 @@
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
      
         <el-form-item label="名称" prop="name">
-          <el-input v-model="form.name" placeholder="请输入产品名称" />
+          <el-input v-model="form.name" placeholder="请输入名称" />
         </el-form-item>
-        <el-form-item label="单价" prop="unit">
-          <el-input v-model="form.price" placeholder="请输入单价" />
+        <el-form-item label="code" prop="code">
+          <el-input v-model="form.code" placeholder="请输入code" />
         </el-form-item>
-
+        <el-form-item label="简称" prop="shortName">
+          <el-input v-model="form.shortName" placeholder="请输入简称" />
+        </el-form-item>
+        <el-form-item label="tg单价" prop="unit">
+          <el-input v-model="form.tgPrice" placeholder="请输入tg单价" />
+        </el-form-item>
+        <el-form-item label="ws单价" prop="unit">
+          <el-input v-model="form.wsPrice" placeholder="请输入ws单价" />
+        </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
@@ -241,7 +252,7 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const ids = row.id || this.ids;
-      this.$modal.confirm('是否确认删除门店配置为"' + ids + '"的数据项？').then(() => {
+      this.$modal.confirm('是否确认记录为"' + ids + '"的数据项？').then(() => {
         this.loading = true;
         return delBanner(ids);
       }).then(() => {

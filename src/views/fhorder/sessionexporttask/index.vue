@@ -48,7 +48,13 @@
     <el-table v-loading="loading" :data="shopItemList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="用户账号" align="center" prop="account" />
-      <el-table-column label="描述" align="center" prop="remark" />
+      <el-table-column label="号码类型" align="center" prop="numberType">
+        <template slot-scope="scope">
+          <div v-if="scope.row.numberType === 1">协议号</div>
+          <div v-else-if="scope.row.numberType === 2">直登号</div>
+        </template>
+      </el-table-column>
+      <el-table-column label="单价" align="center" prop="sessionFilePrice" />
       <el-table-column label="国家" align="center" prop="country" />
       <el-table-column label="预计数量" align="center" prop="sessionExpectNumber" />
       <el-table-column label="实际数量" align="center" prop="sessionActualNumber" />
@@ -131,8 +137,8 @@
 </template>
 
 <script>
-import { listShopItem, getShopItem, delShopItem, addShopItem, updateShopItem } from "@/api/fhorder/paymentinfo";
-import { listShopType } from "@/api/fhshop/shopType";
+import { listShopItem, getShopItem, delShopItem, addShopItem, updateShopItem } from "@/api/fhorder/tg";
+// import { listShopType } from "@/api/fhshop/shopType";
 
 export default {
   name: "ShopItem",

@@ -3,7 +3,7 @@
     <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
       <el-form-item label="账号" prop="account">
         <el-input
-          v-model="queryParams.account"
+          v-model="queryParams.username"
           placeholder="请输入账号"
           clearable
           @keyup.enter.native="handleQuery"
@@ -84,8 +84,8 @@
     <el-table v-loading="loading" :data="userList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="id" align="center" prop="id" v-if="true"/>
-      <el-table-column label="账号" align="center" prop="account" />
-      <el-table-column label="余额" align="center" prop="money" />
+      <el-table-column label="账号" align="center" prop="username" />
+      <el-table-column label="余额" align="center" prop="balance" />
 			<el-table-column label="状态" align="center" prop="status">
 			  <template slot-scope="scope">
 			    <dict-tag :options="dict.type.user_status" :value="scope.row.status"/>
@@ -143,26 +143,26 @@
   <!-- 添加或修改用户信息对话框 -->
   <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="账号" prop="account">
-          <el-input v-model="form.account" placeholder="请输入昵称" />
+        <el-form-item label="账号" prop="username">
+          <el-input v-model="form.username" placeholder="请输入昵称" />
         </el-form-item>
-        <el-form-item label="密码" prop="password">
-          <el-input v-model="form.password" placeholder="请输入密码" />
+        <el-form-item label="密码" prop="userpwd">
+          <el-input v-model="form.userpwd" placeholder="请输入密码" />
         </el-form-item>
-        <el-form-item label="余额" prop="money">
-          <el-input v-model="form.money" placeholder="请输入余额"/>
+        <el-form-item label="余额" prop="balance">
+          <el-input v-model="form.balance" placeholder="请输入余额"/>
         </el-form-item>
-                <el-form-item label="状态" prop="status">
-				          <el-select v-model="form.status" placeholder="请选择状态">
-				            <el-option
-				              v-for="dict in dict.type.user_status"
-				              :key="dict.value"
-				              :label="dict.label"
-				:value="dict.value"
-				            ></el-option>
-				          </el-select>
-									 
-				        </el-form-item>
+        <el-form-item label="状态" prop="status">
+          <el-select v-model="form.status" placeholder="请选择状态">
+            <el-option
+              v-for="dict in dict.type.user_status"
+              :key="dict.value"
+              :label="dict.label"
+:value="dict.value"
+            ></el-option>
+          </el-select>
+            
+        </el-form-item>
            
      
       </el-form>
@@ -175,8 +175,8 @@
 
   <el-dialog :title="title" :visible.sync="openAddMoney" width="500px" append-to-body :close-on-click-modal="false">
       <el-form ref="form" :model="form"  label-width="80px">
-      <el-form-item label="增加余额" prop="money">
-        <el-input v-model="form.money" type = "number" min = "0" placeholder="请输入要增加的余额"></el-input>
+      <el-form-item label="增加余额" prop="balance">
+        <el-input v-model="form.balance" type = "number" min = "0" placeholder="请输入要增加的余额"></el-input>
       </el-form-item>
       <el-form-item label="备注" prop="remark">
         <el-input v-model="form.remark"  placeholder="请输入备注"></el-input>
@@ -196,8 +196,8 @@
       <el-dialog :title="title" :visible.sync="openReduceMoney" width="500px" append-to-body :close-on-click-modal="false">
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
     
-      <el-form-item label="扣除余额" prop="money">
-        <el-input v-model="form.money"  type = "number" min = "0" placeholder="请输入要扣除的余额"></el-input>
+      <el-form-item label="扣除余额" prop="balance">
+        <el-input v-model="form.balance"  type = "number" min = "0" placeholder="请输入要扣除的余额"></el-input>
         </el-form-item>
         <el-form-item label="备注" prop="remark">
         <el-input v-model="form.remark"  placeholder="请输入备注"></el-input>

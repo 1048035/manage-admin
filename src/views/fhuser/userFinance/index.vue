@@ -82,10 +82,10 @@
       <el-table-column label="用户账号" align="center" prop="account" />
       <el-table-column label="任务id" align="center" prop="taskId" />
       <el-table-column label="任务类型" align="center" prop="taskName" />
-      <el-table-column label="任务成功数量" align="center" prop="successNum" />
-      <el-table-column label="当前金额" align="center" prop="currentMoney" />
-      <el-table-column label="预计金额" align="center" prop="expectMoney" />
-      <el-table-column label="实际金额" align="center" prop="actualMoney" />
+      <el-table-column label="数量" align="center" prop="successNum" />
+      <el-table-column label="消费前金额" align="center" prop="currentMoney" />
+      <el-table-column label="消费金额" align="center" prop="actualMoney" />
+      <el-table-column label="消费后余额" align="center" prop="consumeAfterMoney" />
       <el-table-column label="消费类型" align="center" prop="financeType">
         <template slot-scope="scope">
           <dict-tag :options="dict.type.finance_type" :value="scope.row.financeType"/>
