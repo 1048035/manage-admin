@@ -53,9 +53,9 @@
     <el-table v-loading="loading" :data="bannerList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="id" align="center" prop="id" v-if="true"/>
-      <el-table-column label="名称" align="center" prop="name"/>
-      <el-table-column label="简称" align="center" prop="shortName"/>
-      <el-table-column label="编码" align="center" prop="code"/>
+      <el-table-column label="国家名称" align="center" prop="name"/>
+      <el-table-column label="国家英文简称" align="center" prop="shortName"/>
+      <el-table-column label="手机号简称" align="center" prop="code"/>
       <el-table-column label="tg单价金额" align="center" prop="tgPrice"/>
       <el-table-column label="ws单价金额" align="center" prop="wsPrice"/>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
@@ -88,13 +88,13 @@
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
      
-        <el-form-item label="名称" prop="name">
+        <el-form-item label="国家名称" prop="name">
           <el-input v-model="form.name" placeholder="请输入名称" />
         </el-form-item>
-        <el-form-item label="code" prop="code">
+        <el-form-item label="手机号简称" prop="code">
           <el-input v-model="form.code" placeholder="请输入code" />
         </el-form-item>
-        <el-form-item label="简称" prop="shortName">
+        <el-form-item label="国家英文简称" prop="shortName">
           <el-input v-model="form.shortName" placeholder="请输入简称" />
         </el-form-item>
         <el-form-item label="tg单价" prop="unit">
