@@ -1,11 +1,19 @@
 <template>
   <div class="app-container">
-    <!-- <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
+      <el-form-item label="国家名称" prop="countryName">
+        <el-input
+          v-model="queryParams.countryName"
+          placeholder="请输入国家名称"
+          clearable
+          @keyup.enter.native="handleQuery"
+        />
+      </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
         <el-button icon="el-icon-refresh" size="mini" @click="resetQuery">重置</el-button>
       </el-form-item>
-    </el-form> -->
+    </el-form>
 
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
@@ -54,7 +62,7 @@
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="id" align="center" prop="id" v-if="true"/>
       <el-table-column label="国家名称" align="center" prop="name"/>
-      <el-table-column label="国家英文简称" align="center" prop="shortName"/>
+      <el-table-column label="国家简称" align="center" prop="shortName"/>
       <el-table-column label="手机号简称" align="center" prop="code"/>
       <el-table-column label="tg单价金额" align="center" prop="tgPrice"/>
       <el-table-column label="ws单价金额" align="center" prop="wsPrice"/>
@@ -94,7 +102,7 @@
         <el-form-item label="手机号简称" prop="code">
           <el-input v-model="form.code" placeholder="请输入code" />
         </el-form-item>
-        <el-form-item label="国家英文简称" prop="shortName">
+        <el-form-item label="国家简称" prop="shortName">
           <el-input v-model="form.shortName" placeholder="请输入简称" />
         </el-form-item>
         <el-form-item label="tg单价" prop="unit">
